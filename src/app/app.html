@@ -1,8 +1,10 @@
     <nav>
         <a href="">Homepage</a>
-        <a href="#">Login</a>
+        <a href="#" (click)="login()" *ngIf="!hasLogin">Login</a>
+        <a href="#" (click)="register()" *ngIf="!hasLogin">Register</a>
+        <a href="#" (click)="logout()" *ngIf="hasLogin">Logout</a>
     </nav>
-    <div class="container">
+    <div class="container" *ngIf="wantLogin">
         <aside class="sidebar">
             <h1 class="name">Login Page</h1>
             <p class="title">Bookstore Records</p>
@@ -27,3 +29,30 @@
             <p *ngIf="hasAnswer"> {{answer}}</p>
         </main>
     </div>
+    <div class="container" *ngIf="wantRegister">
+        <aside class="sidebar">
+            <h1 class="name">Register Page</h1>
+            <p class="title">Bookstore Records</p>
+            
+            <div class="contact-info">
+                <p><strong>Date:</strong>March 2026</p>
+                <p><strong>Loc:</strong> Dulag, Leyte</p>
+            </div>
+
+            <a href="mailto:your@email.com" class="btn">Get In Touch</a>
+        </aside>
+
+        <main class="content">
+            <section>
+                <h2>PROFILE INFORMATION</h2>
+                <input type="text" placeholder="username" name="username" [(ngModel)]="usernameReg">
+                <input type="email" placeholder="email" name="email" [(ngModel)]="emailReg">
+                <input type="password" placeholder="password" name="password" [(ngModel)]="passwordReg">
+                <p>By entering your information, system will use your information based on Rules and Regulations of this website.</p>
+                <button (click)="submitRegister()">REGISTER</button>
+            </section>
+            <p *ngIf="hasAnswer"> {{answer}}</p>
+        </main>
+    </div>
+<app-users *ngIf="type == 'user'"></app-users>
+<app-admin *ngIf="type == 'admin'"></app-admin>

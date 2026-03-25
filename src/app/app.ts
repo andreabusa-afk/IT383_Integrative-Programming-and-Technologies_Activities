@@ -2,29 +2,97 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Admin } from './pages/admin/admin';
+import { Users } from './pages/users/users';
+
+interface User {
+  username: string;
+  email: string;
+  password: string;
+  type: string;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FormsModule, CommonModule],
+  imports: [RouterOutlet, FormsModule, CommonModule, Admin, Users],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
   protected readonly title = signal('activity1');
-  username: String = '';
-  email: String = '';
-  password: String = '';
-  answer: String = '';
+  username: string = '';
+  email: string = '';
+  password: string = '';
+  usernameReg: string = '';
+  emailReg: string = '';
+  passwordReg: string = '';
+  answer: string = '';
   hasAnswer = false;
+  wantLogin = true;
+  hasLogin = false;
+  type: string = '';
+  typeReg = '';
+  wantRegister = false;
+  userList: User[] = [
+    { username: 'andrea', email: 'andrea@gmail.com', password: 'andrea123', type: 'admin'},
+    { username: 'busa', email: 'busa@gmail.com', password: 'busa123', type: 'user'}
+  ];
+
   submitLogin(){
-    if(this.username =='Andrea Busa' && this.email=='andrea.busa@evsu.edu.ph' && this.password=='andrea123'){
-      this.answer = "Login Successful";
+    if(this.email.length == 0 || this.username.length == 0 || this.password.length == 0){
       this.hasAnswer = true;
-      console.log(this.answer);
+      this.answer = "Empty Credentials";
+    }else{
+      const login = this.userList.find(user => user.username === this.username && user.email === this.email && user.password === this.password);
+      if(login){
+        this.wantLogin = false;
+        this.wantRegister = false;
+        this.type = login.type;
+        this.hasLogin = true;
+      } else {
+        this.hasAnswer = true;
+        this.hasLogin = false;
+        this.answer = "Invalid!";
+      }
+    }
+  }
+  logout(){
+    this.wantLogin = true;
+    this.wantRegister = false;
+    this.answer = "Successfully logged out";
+    this.hasAnswer = true;  
+    this.type = '';
+    this.email = '';
+    this.password = '';
+    this.username = '';
+    this.hasLogin = false;
+  }
+  login(){
+    this.wantLogin = true;
+    this.wantRegister = false;
+  }
+
+  register(){
+    this.wantLogin = false;
+    this.wantRegister = true;
+  }
+
+  submitRegister(){
+    console.log(this.userList);
+    const registeredUsers = this.userList.find(user => user.username === this.usernameReg && user.email === this.emailReg);
+    if(registeredUsers) {
+      this.answer = 'Already has an account.';
+      this.hasAnswer = true;
     } else{
-      this.answer = "Invalid Credentials";
-      this.hasAnswer = true;
-      console.log(this.answer);
+    this.userList.push({
+      username: this.usernameReg,
+      email: this.emailReg,
+      password: this.passwordReg,
+      type: 'user'
+    });
+    this.wantLogin = true;
+    this.wantRegister = false;
+    this.answer = "User Registered";
     }
   }
 }
