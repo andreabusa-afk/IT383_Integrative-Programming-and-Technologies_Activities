@@ -1,23 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Profile</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-</head>
-<body>
-
+    <nav>
+        <a href="">Homepage</a>
+        <a href="#">Login</a>
+    </nav>
     <div class="container">
         <aside class="sidebar">
-            <div class="profile-img">
-                <img src="andrea.jpeg" alt="Professional Portrait">
-            </div>
-            <h1 class="name">Andrea C. Busa</h1>
-            <p class="title">EVSU Dulag Campus</p>
+            <h1 class="name">Login Page</h1>
+            <p class="title">Bookstore Records</p>
             
             <div class="contact-info">
-                <p><strong>ID:</strong> 2023-00141</p>
+                <p><strong>Date:</strong>March 2026</p>
                 <p><strong>Loc:</strong> Dulag, Leyte</p>
             </div>
 
@@ -27,22 +18,12 @@
         <main class="content">
             <section>
                 <h2>PROFILE INFORMATION</h2>
-                <p>Driven student with a focus on creating elegant, functional digital experiences. Balancing technical rigor with a keen eye for minimalist design.</p>
+                <input type="text" placeholder="username" name="username" [(ngModel)]="username">
+                <input type="email" placeholder="email" name="email" [(ngModel)]="email">
+                <input type="password" placeholder="password" name="password" [(ngModel)]="password">
+                <p>By entering your information, system will use your information based on Rules and Regulations of this website.</p>
+                <button (click)="submitLogin()">SUBMIT</button>
             </section>
-
-            <section>
-                <h2>Core Competencies</h2>
-                <div class="skills-grid">
-                    <span class="skill-tag">Website Design</span>
-                    <span class="skill-tag">Application UI / UX Design</span>
-                </div>
-            </section>
-
-            <footer class="socials">
-                <a href="#">LinkedIn</a> / <a href="#">Portfolio</a> / <a href="#">GitHub</a>
-            </footer>
+            <p *ngIf="hasAnswer"> {{answer}}</p>
         </main>
     </div>
-
-</body>
-</html>

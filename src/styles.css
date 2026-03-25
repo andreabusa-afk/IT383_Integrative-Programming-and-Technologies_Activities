@@ -1,1 +1,203 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --bg-dark: #0f172a;       /* Deep Midnight */
+    --card-bg: #1e293b;     /* Slate Gray */
+    --accent: #e2b18a;      /* Rose Gold / Champagne */
+    --text-main: #f8fafc;   /* Off White */
+    --text-dim: #94a3b8;    /* Muted Slate */
+}
+/* Update Body: Change to column so nav stays on top */
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column; /* Stack nav above container */
+    align-items: center;    /* Center horizontally */
+    min-height: 100vh;
+    padding: 20px;          /* Add some breathing room */
+}
+
+/* Nav Styling: Make it look professional */
+nav {
+    width: 100%;
+    max-width: 800px;       /* Match your container width */
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    gap: 20px;
+    margin-bottom: 20px;    /* Space between nav and card */
+}
+
+nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* Fix for the typo in your original code */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* You had 'box-バランス' which is a typo */
+}
+
+.container {
+    display: flex;
+    background: var(--card-bg);
+    width: 800px;
+    max-width: 95%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background: rgba(0, 0, 0, 0.2);
+    width: 35%;
+    padding: 40px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.title {
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+input{
+    width: 100%;
+    padding: 12px 16px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.03); /* Subtle transparency */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder styling */
+input[type="text"]::placeholder {
+    color: var(--text-dim);
+    opacity: 0.6;
+}
+button {
+    /* Layout & Sizing */
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    margin-top: 20px;
+    
+    /* Colors & Theme */
+    background-color: var(--accent);
+    color: var(--bg-dark); /* Dark text on light gold for contrast */
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    
+    /* Typography */
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+    /* Interactivity */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover State */
+button:hover {
+    background-color: transparent;
+    color: var(--accent);
+    box-shadow: 0 0 15px rgba(226, 177, 138, 0.3);
+}
+
+/* Active (Click) State */
+button:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+/* Interactive States */
+input[type="text"]:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent);
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 8px rgba(226, 177, 138, 0.2); /* Soft Rose Gold glow */
+}
+.contact-info {
+    text-align: left;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: var(--bg-dark);
+}
+
+/* Content Styling */
+.content {
+    width: 65%;
+    padding: 50px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+}
+
+p {
+    line-height: 1.7;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+    .sidebar, .content { width: 100%; }
+}
