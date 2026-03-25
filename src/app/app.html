@@ -52,6 +52,18 @@
                 <button (click)="submitRegister()">REGISTER</button>
             </section>
             <p *ngIf="hasAnswer"> {{answer}}</p>
+            <table *ngIf="successfulRegister">
+                <thead>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Type</th>
+                </thead>
+                <tbody *ngFor="let users of userList">
+                    <td>{{users.username}}</td>
+                    <td>{{users.email}}</td>
+                    <td>{{users.type}}</td>
+                </tbody>
+            </table>
         </main>
     </div>
 <app-users *ngIf="type == 'user'"></app-users>

@@ -4,13 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Admin } from './pages/admin/admin';
 import { Users } from './pages/users/users';
-
-interface User {
-  username: string;
-  email: string;
-  password: string;
-  type: string;
-}
+import { usersModel } from './Models/usersModel';
+// interface UsersInfo {
+//   email: string;
+//   password: string;
+//   type: string;
+//   username: string;
+// }
 
 @Component({
   selector: 'app-root',
@@ -33,7 +33,10 @@ export class App {
   type: string = '';
   typeReg = '';
   wantRegister = false;
-  userList: User[] = [
+  successfulRegister = false;
+  usersInfo: any;
+  newUsers: usersModel[] = [];
+  userList: usersModel[] = [
     { username: 'andrea', email: 'andrea@gmail.com', password: 'andrea123', type: 'admin'},
     { username: 'busa', email: 'busa@gmail.com', password: 'busa123', type: 'user'}
   ];
@@ -65,6 +68,9 @@ export class App {
     this.email = '';
     this.password = '';
     this.username = '';
+    this.emailReg = '';
+    this.passwordReg = '';
+    this.usernameReg = '';
     this.hasLogin = false;
   }
   login(){
@@ -78,21 +84,29 @@ export class App {
   }
 
   submitRegister(){
-    console.log(this.userList);
-    const registeredUsers = this.userList.find(user => user.username === this.usernameReg && user.email === this.emailReg);
-    if(registeredUsers) {
-      this.answer = 'Already has an account.';
+    if(this.emailReg.length == 0 || this.usernameReg.length == 0 || this.passwordReg.length == 0){
+      this.answer = "Invalid Credentials / Cannot be empty";
       this.hasAnswer = true;
-    } else{
-    this.userList.push({
+    } else {
+      const registeredUsers = this.userList.find(user => user.username === this.usernameReg && user.email === this.emailReg);
+      if(registeredUsers) {
+        this.answer = 'Already has an account.';
+        this.hasAnswer = true;
+      } else{
+        this.answer = "User Registered";
+        this.successfulRegister = true;
+        this.loadTableValues();
+      }
+    }
+    
+  }
+  loadTableValues(){
+    const validUsers: usersModel = {
       username: this.usernameReg,
       email: this.emailReg,
       password: this.passwordReg,
-      type: 'user'
-    });
-    this.wantLogin = true;
-    this.wantRegister = false;
-    this.answer = "User Registered";
-    }
+      type: "user"
+    };
+    this.userList.push(validUsers);
   }
 }

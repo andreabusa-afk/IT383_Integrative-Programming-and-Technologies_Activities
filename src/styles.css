@@ -194,7 +194,9 @@ p {
     color: #cbd5e1;
     font-size: 0.95rem;
 }
-
+table{
+    border: 1px solid white;
+}
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
