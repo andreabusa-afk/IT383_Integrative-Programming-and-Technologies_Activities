@@ -1,70 +1,93 @@
-    <nav>
-        <a href="">Homepage</a>
-        <a href="#" (click)="login()" *ngIf="!hasLogin">Login</a>
-        <a href="#" (click)="register()" *ngIf="!hasLogin">Register</a>
-        <a href="#" (click)="logout()" *ngIf="hasLogin">Logout</a>
-    </nav>
-    <div class="container" *ngIf="wantLogin">
-        <aside class="sidebar">
-            <h1 class="name">Login Page</h1>
-            <p class="title">Bookstore Records</p>
-            
-            <div class="contact-info">
-                <p><strong>Date:</strong>March 2026</p>
-                <p><strong>Loc:</strong> Dulag, Leyte</p>
-            </div>
+<nav>
+    <a href="">Homepage</a>
+    <a href="#" (click)="login()" *ngIf="!hasLogin">Login</a>
+    <a href="#" (click)="register()" *ngIf="!hasLogin">Register</a>
+    <a href="#" (click)="logout()" *ngIf="hasLogin">Logout</a>
+</nav>
 
-            <a href="mailto:your@email.com" class="btn">Get In Touch</a>
-        </aside>
+<!-- LOGIN -->
+<div class="container" *ngIf="wantLogin">
+    <aside class="sidebar">
+        <h1 class="name">Login Page</h1>
+        <p class="title">Bookstore Records</p>
+    </aside>
 
-        <main class="content">
-            <section>
-                <h2>PROFILE INFORMATION</h2>
-                <input type="text" placeholder="username" name="username" [(ngModel)]="username">
-                <input type="email" placeholder="email" name="email" [(ngModel)]="email">
-                <input type="password" placeholder="password" name="password" [(ngModel)]="password">
-                <p>By entering your information, system will use your information based on Rules and Regulations of this website.</p>
-                <button (click)="submitLogin()">SUBMIT</button>
-            </section>
-            <p *ngIf="hasAnswer"> {{answer}}</p>
-        </main>
-    </div>
-    <div class="container" *ngIf="wantRegister">
-        <aside class="sidebar">
-            <h1 class="name">Register Page</h1>
-            <p class="title">Bookstore Records</p>
-            
-            <div class="contact-info">
-                <p><strong>Date:</strong>March 2026</p>
-                <p><strong>Loc:</strong> Dulag, Leyte</p>
-            </div>
+    <main class="content">
+        <h2>PROFILE INFORMATION</h2>
 
-            <a href="mailto:your@email.com" class="btn">Get In Touch</a>
-        </aside>
+        <form [formGroup]="loginForm">
+            <input type="text" placeholder="username" formControlName="username">
+            <small *ngIf="submitted && loginForm.controls.username.errors?.['required']">
+                Username is required
+            </small>
 
-        <main class="content">
-            <section>
-                <h2>PROFILE INFORMATION</h2>
-                <input type="text" placeholder="username" name="username" [(ngModel)]="usernameReg">
-                <input type="email" placeholder="email" name="email" [(ngModel)]="emailReg">
-                <input type="password" placeholder="password" name="password" [(ngModel)]="passwordReg">
-                <p>By entering your information, system will use your information based on Rules and Regulations of this website.</p>
-                <button (click)="submitRegister()">REGISTER</button>
-            </section>
-            <p *ngIf="hasAnswer"> {{answer}}</p>
-            <table *ngIf="successfulRegister">
-                <thead>
+            <input type="email" placeholder="email" formControlName="email">
+            <small *ngIf="submitted && loginForm.controls.email.errors?.['required']">
+                Email is required
+            </small>
+
+            <input type="password" placeholder="password" formControlName="password">
+            <small *ngIf="submitted && loginForm.controls.password.errors?.['required']">
+                Password is required
+            </small>
+
+            <button type="button" (click)="submitLogin()">SUBMIT</button>
+        </form>
+
+        <p *ngIf="hasAnswer">{{answer}}</p>
+    </main>
+</div>
+
+<!-- REGISTER -->
+<div class="container" *ngIf="wantRegister">
+    <aside class="sidebar">
+        <h1 class="name">Register Page</h1>
+        <p class="title">Bookstore Records</p>
+    </aside>
+
+    <main class="content">
+        <h2>PROFILE INFORMATION</h2>
+
+        <input type="text" placeholder="username" [(ngModel)]="usernameReg">
+        <input type="email" placeholder="email" [(ngModel)]="emailReg">
+        <input type="password" placeholder="password" [(ngModel)]="passwordReg">
+
+        <button *ngIf="!isEditing" (click)="submitRegister()">REGISTER</button>
+        <button *ngIf="isEditing" (click)="updateUser()">UPDATE</button>
+        <p *ngIf="hasAnswer">{{answer}}</p>
+
+        <!-- 🔍 SEARCH BAR -->
+        <input *ngIf="successfulRegister"
+               type="text"
+               placeholder="Search user..."
+               (input)="searchUser($event.target.value)">
+
+        <!-- 📊 TABLE -->
+        <table *ngIf="successfulRegister">
+            <thead>
+                <tr>
                     <th>Username</th>
                     <th>Email</th>
                     <th>Type</th>
-                </thead>
-                <tbody *ngFor="let users of userList">
-                    <td>{{users.username}}</td>
-                    <td>{{users.email}}</td>
-                    <td>{{users.type}}</td>
-                </tbody>
-            </table>
-        </main>
-    </div>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let user of filteredUsers; let i = index">
+                    <td>{{user.username}}</td>
+                    <td>{{user.email}}</td>
+                    <td>{{user.type}}</td>
+                    <td>
+                        <button (click)="editUser(user, i)">Edit</button>
+                        <button (click)="deleteUser(i)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</div>
+
+<!-- ROLE BASED COMPONENT -->
 <app-users *ngIf="type == 'user'"></app-users>
 <app-admin *ngIf="type == 'admin'"></app-admin>
