@@ -36,16 +36,25 @@ export class App {
   successfulRegister = false;
   submitted = false;
   usersInfo: any;
+  wantProfile = false;
   newUsers: usersModel[] = [];
   userList: usersModel[] = [
     { username: 'andrea', email: 'andrea@gmail.com', password: 'andrea123', type: 'admin'},
     { username: 'busa', email: 'busa@gmail.com', password: 'busa123', type: 'user'}
   ];
+  profileView(){
+    this.wantProfile = true;
+  }
   private fb = inject(FormBuilder);
   public loginForm = this.fb.group({
     username: ['', Validators.required],
     password: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
     email: ['', [Validators.required, Validators.email]]
+  });
+  public registerForm = this.fb.group({
+    username: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]]
   });
   submitLogin(){
     this.submitted = true;
@@ -96,6 +105,8 @@ export class App {
     this.passwordReg = '';
     this.usernameReg = '';
     this.hasLogin = false;
+    this.loginForm.reset();
+    this.submitted = false;
   }
   login(){
     this.wantLogin = true;
@@ -108,21 +119,38 @@ export class App {
   }
 
   submitRegister(){
-    if(this.emailReg.length == 0 || this.usernameReg.length == 0 || this.passwordReg.length == 0){
+    this.submitted = true;
+    if (this.registerForm.invalid) { 
       this.answer = "Invalid Credentials / Cannot be empty";
       this.hasAnswer = true;
-    } else {
-      const registeredUsers = this.userList.find(user => user.username === this.usernameReg && user.email === this.emailReg);
-      if(registeredUsers) {
-        this.answer = 'Already has an account.';
-        this.hasAnswer = true;
-      } else{
-        this.answer = "User Registered";
-        this.successfulRegister = true;
-        this.loadTableValues();
-      }
+      return;
     }
-    
+    const username = this.registerForm.get("username")?.value?.trim();
+    const email = this.registerForm.get("email")?.value?.trim();
+    const password = this.registerForm.get("password")?.value?.trim();
+    const registeredUsers = this.userList.find(
+      user => user.username === username && user.email === email
+    );
+    if(registeredUsers) {
+      this.answer = 'Already has an account.';
+      this.hasAnswer = true;
+    } else {
+      const newUser: usersModel = {
+        username: username!,
+        email: email!,
+        password: password!,
+        type: "user"
+      };
+
+      this.userList.push(newUser);
+
+      this.answer = "User Registered";
+      this.successfulRegister = true;
+
+      // reset form after success
+      this.registerForm.reset();
+      this.submitted = false;
+    }
   }
   loadTableValues(){
     const validUsers: usersModel = {

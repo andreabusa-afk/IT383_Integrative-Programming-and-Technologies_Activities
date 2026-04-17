@@ -16,7 +16,6 @@
 
             <a href="mailto:your@email.com" class="btn">Get In Touch</a>
         </aside>
-
         <main class="content">
             <section>
                 <h2>PROFILE INFORMATION</h2>
@@ -50,11 +49,21 @@
         <main class="content">
             <section>
                 <h2>PROFILE INFORMATION</h2>
-                <input type="text" placeholder="username" name="username" [(ngModel)]="usernameReg">
-                <input type="email" placeholder="email" name="email" [(ngModel)]="emailReg">
-                <input type="password" placeholder="password" name="password" [(ngModel)]="passwordReg">
-                <p>By entering your information, system will use your information based on Rules and Regulations of this website.</p>
-                <button (click)="submitRegister()">REGISTER</button>
+                <form [formGroup]="registerForm" (ngSubmit)="submitRegister()">
+                    <input type="text" formControlName="username" placeholder="Username">
+                    <div *ngIf="submitted && registerForm.controls.username.errors">
+                        Username is required
+                    </div>
+                    <input type="email" formControlName="email" placeholder="Email">
+                    <div *ngIf="submitted && registerForm.controls.email.errors">
+                        Valid email is required
+                    </div>
+                    <input type="password" formControlName="password" placeholder="Password">
+                    <div *ngIf="submitted && registerForm.controls.password.errors">
+                        Password must be 3–10 characters
+                    </div>
+                    <button type="submit">Register</button>
+                    </form>
             </section>
             <p *ngIf="hasAnswer"> {{answer}}</p>
             <table *ngIf="successfulRegister">
