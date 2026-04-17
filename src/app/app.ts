@@ -36,6 +36,7 @@ export class App {
   successfulRegister = false;
   usersInfo: any;
   newUsers: usersModel[] = [];
+  wantProfile = false;
   userList: usersModel[] = [
     { username: 'andrea', email: 'andrea@gmail.com', password: 'andrea123', type: 'admin'},
     { username: 'busa', email: 'busa@gmail.com', password: 'busa123', type: 'user'}
@@ -81,6 +82,9 @@ export class App {
   register(){
     this.wantLogin = false;
     this.wantRegister = true;
+  }
+  profileView(){
+    this.wantProfile = true;
   }
 
   submitRegister(){

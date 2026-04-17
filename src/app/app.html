@@ -2,7 +2,8 @@
         <a href="">Homepage</a>
         <a href="#" (click)="login()" *ngIf="!hasLogin">Login</a>
         <a href="#" (click)="register()" *ngIf="!hasLogin">Register</a>
-        <a href="#" (click)="logout()" *ngIf="hasLogin">Logout</a>
+        <a (click)="profileView()" *ngIf="hasLogin && wantProfile">Profile</a>
+        <a (click)="logout()" *ngIf="hasLogin">Logout</a>
     </nav>
     <div class="container" *ngIf="wantLogin">
         <aside class="sidebar">
